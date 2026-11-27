@@ -19,3 +19,10 @@ flowchart LR
     C -- No (Delayed Hours) --> D[Peak Rush Understaffed]
     C -- Yes --> E[Manual Hour Calculation]
     E --> F[High Risk of Unapproved Overtime & Unlogged Edits]
+flowchart LR
+    A[Crew Submits Swap in App] --> B{FR-01: Station Certified?}
+    B -- No --> C[Auto-Reject: Missing Certification]
+    B -- Yes --> D{FR-02: Weekly Hours <= 40 & Labor Compliant?}
+    D -- No --> E[Escalate to GM for Overtime Override]
+    D -- Yes --> F[FR-03: Auto-Approve & Update POS Roster]
+    F --> G[FR-04: Log Audit Trail & Notify Crew]
